@@ -6,7 +6,6 @@ topic: navigation
 type: 论文精读
 tags: [无人机, PPO, CBF, HOCBF, Sim-to-Real]
 summary: 训练阶段用 Dijkstra 距离场和 CBF 奖励学习绕障，部署阶段用 HOCBF 安全过滤器修正控制。实飞最高速度达 7.5 m/s，但高速仿真成功率仍明显下降，安全保证依赖模型、感知与约束可行性。
-draft: true
 ---
 
 # 高速视觉避障：安全屏蔽强化学习技术报告
@@ -180,8 +179,7 @@ $$
 
 $$
 \log\pi(a_t\mid o_t)
-=
-\sum_i\log\mathcal{N}(u_{t,i};\mu_{t,i},\sigma_{t,i})
+=\sum_i\log\mathcal{N}(u_{t,i};\mu_{t,i},\sigma_{t,i})
 -\sum_i\log(1-a_{t,i}^2+\varepsilon).
 $$
 
@@ -202,8 +200,7 @@ $$
 
 $$
 r_{\text{nav},t}
-=
-\|g-x_{t-1}\|_2-\|g-x_t\|_2.
+=\|g-x_{t-1}\|_2-\|g-x_t\|_2.
 $$
 
 安全 shaping 用离散近似构造：
@@ -214,8 +211,7 @@ b_t=d_t-d_{\text{safe}},
 \dot b_t\approx\frac{d_t-d_{t-1}}{\Delta t},
 \qquad
 r_{\text{safety},t}
-=
-\operatorname{clip}(\dot b_t+\gamma b_t,-2,0).
+=\operatorname{clip}(\dot b_t+\gamma b_t,-2,0).
 $$
 
 动作平滑项为：
